@@ -13,9 +13,9 @@ class LibraryApp(tk.Tk):
         super().__init__()
         self.title("Library Management System")
         self.geometry("900x700")
-        self.configure(bg="#F8FAFC")
+        self.configure(bg="#E3F2FD")
         
-        self.container = tk.Frame(self, bg="#F8FAFC")
+        self.container = tk.Frame(self, bg="#E3F2FD")
         self.container.pack(fill="both", expand=True)
         
         self.frames = {}

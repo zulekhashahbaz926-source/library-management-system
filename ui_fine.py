@@ -5,39 +5,39 @@ import database
 
 class FineFrame(tk.Frame):
     def __init__(self, parent, controller):
-        super().__init__(parent, bg="#F8FAFC")
+        super().__init__(parent, bg="#E3F2FD")
         self.controller = controller
         
-        tk.Label(self, text="💰 Fine Calculation", font=("Helvetica", 18, "bold"), bg="#F8FAFC", fg="#0F172A").pack(pady=10)
+        tk.Label(self, text="💰 Fine Calculation", font=("Segoe UI", 18, "bold"), bg="#E3F2FD", fg="#0D47A1").pack(pady=10)
         
-        form_frame = tk.Frame(self, bg="#F8FAFC")
+        form_frame = tk.Frame(self, bg="#E3F2FD")
         form_frame.pack(pady=10)
         
-        tk.Label(form_frame, text="Select Returned Transaction:", bg="#F8FAFC").grid(row=0, column=0, padx=5, pady=5, sticky="e")
+        tk.Label(form_frame, text="Select Returned Transaction:", bg="#E3F2FD").grid(row=0, column=0, padx=5, pady=5, sticky="e")
         self.combo_trans = ttk.Combobox(form_frame, width=50, state="readonly")
         self.combo_trans.grid(row=0, column=1, padx=5, pady=5)
         self.combo_trans.bind("<<ComboboxSelected>>", self.on_trans_select)
         
-        tk.Label(form_frame, text="Due Date:", bg="#F8FAFC").grid(row=1, column=0, padx=5, pady=5, sticky="e")
-        self.lbl_due = tk.Label(form_frame, text="YYYY-MM-DD", font=("Helvetica", 12), bg="#ffffff", width=20, relief="sunken")
+        tk.Label(form_frame, text="Due Date:", bg="#E3F2FD").grid(row=1, column=0, padx=5, pady=5, sticky="e")
+        self.lbl_due = tk.Label(form_frame, text="YYYY-MM-DD", font=("Segoe UI", 12), bg="#ffffff", width=20, relief="sunken")
         self.lbl_due.grid(row=1, column=1, padx=5, pady=5, sticky="w")
         
-        tk.Label(form_frame, text="Return Date:", bg="#F8FAFC").grid(row=2, column=0, padx=5, pady=5, sticky="e")
-        self.lbl_return = tk.Label(form_frame, text="YYYY-MM-DD", font=("Helvetica", 12), bg="#ffffff", width=20, relief="sunken")
+        tk.Label(form_frame, text="Return Date:", bg="#E3F2FD").grid(row=2, column=0, padx=5, pady=5, sticky="e")
+        self.lbl_return = tk.Label(form_frame, text="YYYY-MM-DD", font=("Segoe UI", 12), bg="#ffffff", width=20, relief="sunken")
         self.lbl_return.grid(row=2, column=1, padx=5, pady=5, sticky="w")
         
-        tk.Label(form_frame, text="Calculated Fine (Rs):", bg="#F8FAFC").grid(row=3, column=0, padx=5, pady=5, sticky="e")
-        self.lbl_fine = tk.Label(form_frame, text="0.0", font=("Helvetica", 14, "bold"), fg="red", bg="#ffffff", width=17, relief="sunken")
+        tk.Label(form_frame, text="Calculated Fine (Rs):", bg="#E3F2FD").grid(row=3, column=0, padx=5, pady=5, sticky="e")
+        self.lbl_fine = tk.Label(form_frame, text="0.0", font=("Segoe UI", 14, "bold"), fg="red", bg="#ffffff", width=17, relief="sunken")
         self.lbl_fine.grid(row=3, column=1, padx=5, pady=5, sticky="w")
         
-        btn_frame = tk.Frame(self, bg="#F8FAFC")
+        btn_frame = tk.Frame(self, bg="#E3F2FD")
         btn_frame.pack(pady=10)
         
-        tk.Button(btn_frame, text="Calculate Fine", bg="#F44336", fg="white", width=20, command=self.calculate_fine).grid(row=0, column=0, padx=5)
-        tk.Button(btn_frame, text="Save Fine", bg="#4CAF50", fg="white", width=15, command=self.save_fine).grid(row=0, column=1, padx=5)
-        tk.Button(btn_frame, text="Refresh", bg="#2196F3", fg="white", width=15, command=self.load_data).grid(row=0, column=2, padx=5)
+        tk.Button(btn_frame, text="Calculate Fine", bg="#D32F2F", fg="white", width=20, command=self.calculate_fine).grid(row=0, column=0, padx=5)
+        tk.Button(btn_frame, text="Save Fine", bg="#2E7D32", fg="white", width=15, command=self.save_fine).grid(row=0, column=1, padx=5)
+        tk.Button(btn_frame, text="Refresh", bg="#1976D2", fg="white", width=15, command=self.load_data).grid(row=0, column=2, padx=5)
         
-        tk.Button(self, text="Back to Dashboard", bg="#90CAF9", command=lambda: controller.show_frame("DashboardFrame")).pack(pady=20)
+        tk.Button(self, text="Back to Dashboard", bg="#BBDEFB", command=lambda: controller.show_frame("DashboardFrame")).pack(pady=20)
         
         self.selected_trans_id = None
         self.calculated_fine = 0.0

@@ -5,35 +5,35 @@ import database
 
 class LendingFrame(tk.Frame):
     def __init__(self, parent, controller):
-        super().__init__(parent, bg="#F8FAFC")
+        super().__init__(parent, bg="#E3F2FD")
         self.controller = controller
         
-        tk.Label(self, text="📤 Book Lending", font=("Helvetica", 18, "bold"), bg="#F8FAFC", fg="#0F172A").pack(pady=10)
+        tk.Label(self, text="📤 Book Lending", font=("Segoe UI", 18, "bold"), bg="#E3F2FD", fg="#0D47A1").pack(pady=10)
         
-        form_frame = tk.Frame(self, bg="#F8FAFC")
+        form_frame = tk.Frame(self, bg="#E3F2FD")
         form_frame.pack(pady=10)
         
-        tk.Label(form_frame, text="Member:", bg="#F8FAFC").grid(row=0, column=0, padx=5, pady=5, sticky="e")
+        tk.Label(form_frame, text="Member:", bg="#E3F2FD").grid(row=0, column=0, padx=5, pady=5, sticky="e")
         self.combo_member = ttk.Combobox(form_frame, width=37, state="readonly")
         self.combo_member.grid(row=0, column=1, padx=5, pady=5)
         
-        tk.Label(form_frame, text="Book:", bg="#F8FAFC").grid(row=1, column=0, padx=5, pady=5, sticky="e")
+        tk.Label(form_frame, text="Book:", bg="#E3F2FD").grid(row=1, column=0, padx=5, pady=5, sticky="e")
         self.combo_book = ttk.Combobox(form_frame, width=37, state="readonly")
         self.combo_book.grid(row=1, column=1, padx=5, pady=5)
         
-        tk.Label(form_frame, text="Issue Date:", bg="#F8FAFC").grid(row=2, column=0, padx=5, pady=5, sticky="e")
+        tk.Label(form_frame, text="Issue Date:", bg="#E3F2FD").grid(row=2, column=0, padx=5, pady=5, sticky="e")
         self.entry_issue_date = tk.Entry(form_frame, width=40)
         self.entry_issue_date.grid(row=2, column=1, padx=5, pady=5)
         
-        tk.Label(form_frame, text="Due Date:", bg="#F8FAFC").grid(row=3, column=0, padx=5, pady=5, sticky="e")
+        tk.Label(form_frame, text="Due Date:", bg="#E3F2FD").grid(row=3, column=0, padx=5, pady=5, sticky="e")
         self.entry_due_date = tk.Entry(form_frame, width=40)
         self.entry_due_date.grid(row=3, column=1, padx=5, pady=5)
         
-        btn_frame = tk.Frame(self, bg="#F8FAFC")
+        btn_frame = tk.Frame(self, bg="#E3F2FD")
         btn_frame.pack(pady=10)
         
-        tk.Button(btn_frame, text="Issue Book", bg="#9C27B0", fg="white", width=20, command=self.issue_book).grid(row=0, column=0, padx=5)
-        tk.Button(btn_frame, text="Refresh Lists", bg="#2196F3", fg="white", width=15, command=self.load_data).grid(row=0, column=1, padx=5)
+        tk.Button(btn_frame, text="Issue Book", bg="#7B1FA2", fg="white", width=20, command=self.issue_book).grid(row=0, column=0, padx=5)
+        tk.Button(btn_frame, text="Refresh Lists", bg="#1976D2", fg="white", width=15, command=self.load_data).grid(row=0, column=1, padx=5)
         
         columns = ("Transaction ID", "Member ID", "Book ID", "Issue Date", "Due Date")
         self.tree = ttk.Treeview(self, columns=columns, show="headings", height=10)
@@ -42,7 +42,7 @@ class LendingFrame(tk.Frame):
             self.tree.column(col, width=120)
         self.tree.pack(pady=10, fill="x", padx=20)
         
-        tk.Button(self, text="Back to Dashboard", bg="#90CAF9", command=lambda: controller.show_frame("DashboardFrame")).pack(pady=10)
+        tk.Button(self, text="Back to Dashboard", bg="#BBDEFB", command=lambda: controller.show_frame("DashboardFrame")).pack(pady=10)
         
         self.load_data()
         

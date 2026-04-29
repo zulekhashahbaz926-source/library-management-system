@@ -4,29 +4,29 @@ import database
 
 class LoginFrame(tk.Frame):
     def __init__(self, parent, controller):
-        super().__init__(parent, bg="#F8FAFC")
+        super().__init__(parent, bg="#E3F2FD")
         self.controller = controller
         
         center_frame = tk.Frame(self, bg="#ffffff", padx=40, pady=40, relief=tk.RAISED, bd=2)
         center_frame.place(relx=0.5, rely=0.5, anchor="center")
         
-        title_label = tk.Label(center_frame, text="Library Management System", font=("Helvetica", 18, "bold"), bg="#ffffff", fg="#0F172A")
+        title_label = tk.Label(center_frame, text="Library Management System", font=("Segoe UI", 18, "bold"), bg="#ffffff", fg="#0D47A1")
         title_label.grid(row=0, column=0, columnspan=2, pady=(0, 20))
         
-        tk.Label(center_frame, text="Username:", font=("Helvetica", 12), bg="#ffffff").grid(row=1, column=0, sticky="e", pady=5, padx=5)
-        self.entry_username = tk.Entry(center_frame, font=("Helvetica", 12), width=20)
+        tk.Label(center_frame, text="Username:", font=("Segoe UI", 12), bg="#ffffff").grid(row=1, column=0, sticky="e", pady=5, padx=5)
+        self.entry_username = tk.Entry(center_frame, font=("Segoe UI", 12), width=20)
         self.entry_username.grid(row=1, column=1, pady=5, padx=5)
         
-        tk.Label(center_frame, text="Password:", font=("Helvetica", 12), bg="#ffffff").grid(row=2, column=0, sticky="e", pady=5, padx=5)
-        self.entry_password = tk.Entry(center_frame, show="*", font=("Helvetica", 12), width=20)
+        tk.Label(center_frame, text="Password:", font=("Segoe UI", 12), bg="#ffffff").grid(row=2, column=0, sticky="e", pady=5, padx=5)
+        self.entry_password = tk.Entry(center_frame, show="*", font=("Segoe UI", 12), width=20)
         self.entry_password.grid(row=2, column=1, pady=5, padx=5)
         
         # Show Password Checkbox
         self.show_pwd_var = tk.BooleanVar()
-        self.chk_show_pwd = tk.Checkbutton(center_frame, text="Show Password", variable=self.show_pwd_var, command=self.toggle_password, bg="#ffffff", font=("Helvetica", 10))
+        self.chk_show_pwd = tk.Checkbutton(center_frame, text="Show Password", variable=self.show_pwd_var, command=self.toggle_password, bg="#ffffff", font=("Segoe UI", 10))
         self.chk_show_pwd.grid(row=3, column=1, sticky="w", pady=5)
         
-        login_btn = tk.Button(center_frame, text="Login", font=("Helvetica", 12, "bold"), bg="#4CAF50", fg="white", command=self.login, width=15)
+        login_btn = tk.Button(center_frame, text="Login", font=("Segoe UI", 12, "bold"), bg="#2E7D32", fg="white", command=self.login, width=15)
         login_btn.grid(row=4, column=0, columnspan=2, pady=(20, 0))
         
     def toggle_password(self):

@@ -4,32 +4,32 @@ import database
 
 class MembersFrame(tk.Frame):
     def __init__(self, parent, controller):
-        super().__init__(parent, bg="#F8FAFC")
+        super().__init__(parent, bg="#E3F2FD")
         self.controller = controller
         
-        tk.Label(self, text="👤 Member Registration", font=("Helvetica", 18, "bold"), bg="#F8FAFC", fg="#0F172A").pack(pady=10)
+        tk.Label(self, text="👤 Member Registration", font=("Segoe UI", 18, "bold"), bg="#E3F2FD", fg="#0D47A1").pack(pady=10)
         
-        form_frame = tk.Frame(self, bg="#F8FAFC")
+        form_frame = tk.Frame(self, bg="#E3F2FD")
         form_frame.pack(pady=10)
         
-        tk.Label(form_frame, text="Name:", bg="#F8FAFC").grid(row=0, column=0, padx=5, pady=5, sticky="e")
+        tk.Label(form_frame, text="Name:", bg="#E3F2FD").grid(row=0, column=0, padx=5, pady=5, sticky="e")
         self.entry_name = tk.Entry(form_frame, width=30)
         self.entry_name.grid(row=0, column=1, padx=5, pady=5)
         
-        tk.Label(form_frame, text="Contact:", bg="#F8FAFC").grid(row=1, column=0, padx=5, pady=5, sticky="e")
+        tk.Label(form_frame, text="Contact:", bg="#E3F2FD").grid(row=1, column=0, padx=5, pady=5, sticky="e")
         self.entry_contact = tk.Entry(form_frame, width=30)
         self.entry_contact.grid(row=1, column=1, padx=5, pady=5)
         
-        tk.Label(form_frame, text="Address:", bg="#F8FAFC").grid(row=2, column=0, padx=5, pady=5, sticky="e")
+        tk.Label(form_frame, text="Address:", bg="#E3F2FD").grid(row=2, column=0, padx=5, pady=5, sticky="e")
         self.entry_address = tk.Entry(form_frame, width=30)
         self.entry_address.grid(row=2, column=1, padx=5, pady=5)
         
-        btn_frame = tk.Frame(self, bg="#F8FAFC")
+        btn_frame = tk.Frame(self, bg="#E3F2FD")
         btn_frame.pack(pady=10)
         
-        tk.Button(btn_frame, text="Register", bg="#4CAF50", fg="white", width=15, command=self.register_member).grid(row=0, column=0, padx=5)
-        tk.Button(btn_frame, text="Update", bg="#FF9800", fg="white", width=15, command=self.update_member).grid(row=0, column=1, padx=5)
-        tk.Button(btn_frame, text="Delete", bg="#F44336", fg="white", width=15, command=self.delete_member).grid(row=0, column=2, padx=5)
+        tk.Button(btn_frame, text="Register", bg="#2E7D32", fg="white", width=15, command=self.register_member).grid(row=0, column=0, padx=5)
+        tk.Button(btn_frame, text="Update", bg="#F57C00", fg="white", width=15, command=self.update_member).grid(row=0, column=1, padx=5)
+        tk.Button(btn_frame, text="Delete", bg="#D32F2F", fg="white", width=15, command=self.delete_member).grid(row=0, column=2, padx=5)
         tk.Button(btn_frame, text="Clear", bg="#9E9E9E", fg="white", width=10, command=self.clear_fields).grid(row=0, column=3, padx=5)
         
         columns = ("ID", "Name", "Contact", "Address")
@@ -40,7 +40,7 @@ class MembersFrame(tk.Frame):
         self.tree.pack(pady=10, fill="x", padx=20)
         self.tree.bind("<ButtonRelease-1>", self.get_selected_row)
         
-        tk.Button(self, text="Back to Dashboard", bg="#90CAF9", command=lambda: controller.show_frame("DashboardFrame")).pack(pady=10)
+        tk.Button(self, text="Back to Dashboard", bg="#BBDEFB", command=lambda: controller.show_frame("DashboardFrame")).pack(pady=10)
         
         self.load_data()
         

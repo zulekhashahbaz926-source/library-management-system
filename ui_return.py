@@ -5,28 +5,28 @@ import database
 
 class ReturnFrame(tk.Frame):
     def __init__(self, parent, controller):
-        super().__init__(parent, bg="#F8FAFC")
+        super().__init__(parent, bg="#E3F2FD")
         self.controller = controller
         
-        tk.Label(self, text="📥 Book Return", font=("Helvetica", 18, "bold"), bg="#F8FAFC", fg="#0F172A").pack(pady=10)
+        tk.Label(self, text="📥 Book Return", font=("Segoe UI", 18, "bold"), bg="#E3F2FD", fg="#0D47A1").pack(pady=10)
         
-        form_frame = tk.Frame(self, bg="#F8FAFC")
+        form_frame = tk.Frame(self, bg="#E3F2FD")
         form_frame.pack(pady=10)
         
-        tk.Label(form_frame, text="Select Transaction:", bg="#F8FAFC").grid(row=0, column=0, padx=5, pady=5, sticky="e")
+        tk.Label(form_frame, text="Select Transaction:", bg="#E3F2FD").grid(row=0, column=0, padx=5, pady=5, sticky="e")
         self.combo_trans = ttk.Combobox(form_frame, width=50, state="readonly")
         self.combo_trans.grid(row=0, column=1, padx=5, pady=5)
         self.combo_trans.bind("<<ComboboxSelected>>", self.on_trans_select)
         
-        tk.Label(form_frame, text="Return Date:", bg="#F8FAFC").grid(row=1, column=0, padx=5, pady=5, sticky="e")
+        tk.Label(form_frame, text="Return Date:", bg="#E3F2FD").grid(row=1, column=0, padx=5, pady=5, sticky="e")
         self.entry_return_date = tk.Entry(form_frame, width=20)
         self.entry_return_date.grid(row=1, column=1, padx=5, pady=5, sticky="w")
         
-        btn_frame = tk.Frame(self, bg="#F8FAFC")
+        btn_frame = tk.Frame(self, bg="#E3F2FD")
         btn_frame.pack(pady=10)
         
-        tk.Button(btn_frame, text="Return Book", bg="#00BCD4", fg="white", width=20, command=self.return_book).grid(row=0, column=0, padx=5)
-        tk.Button(btn_frame, text="Refresh", bg="#2196F3", fg="white", width=15, command=self.load_data).grid(row=0, column=1, padx=5)
+        tk.Button(btn_frame, text="Return Book", bg="#0097A7", fg="white", width=20, command=self.return_book).grid(row=0, column=0, padx=5)
+        tk.Button(btn_frame, text="Refresh", bg="#1976D2", fg="white", width=15, command=self.load_data).grid(row=0, column=1, padx=5)
         
         columns = ("Transaction ID", "Member ID", "Book ID", "Issue Date", "Due Date")
         self.tree = ttk.Treeview(self, columns=columns, show="headings", height=10)
@@ -35,7 +35,7 @@ class ReturnFrame(tk.Frame):
             self.tree.column(col, width=120)
         self.tree.pack(pady=10, fill="x", padx=20)
         
-        tk.Button(self, text="Back to Dashboard", bg="#90CAF9", command=lambda: controller.show_frame("DashboardFrame")).pack(pady=10)
+        tk.Button(self, text="Back to Dashboard", bg="#BBDEFB", command=lambda: controller.show_frame("DashboardFrame")).pack(pady=10)
         
         self.selected_trans_id = None
         self.selected_book_id = None
